@@ -14,9 +14,8 @@ on:
   # nothing has drifted — a path filter here would leave unrelated PRs with a
   # required check that never runs, and therefore permanently unmergeable.
   pull_request:
-  schedule:
-    # Weekly, so an upstream ASVS revision to the pinned tag surfaces on its own.
-    - cron: '0 6 * * 1'
+  # No schedule: the source is pinned to a commit, so re-running against it
+  # finds nothing new. New upstream releases are asvs-upstream-release.yml's job.
   workflow_dispatch:
 
 permissions:
@@ -32,8 +31,10 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Verify the committed reference matches the pinned ASVS tag
+      - name: Verify the committed reference matches the pinned ASVS release
         run: python3 tools/generate-asvs-reference.py --check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Verify the sub-agent rule file matches SKILL.md
         run: python3 tools/generate-sub-agent-rules.py --check
