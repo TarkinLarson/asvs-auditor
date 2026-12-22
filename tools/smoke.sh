@@ -213,7 +213,7 @@ PY
   fi
 
   if [ "$OFFLINE" -eq 1 ]; then
-    skip "ASVS reference drift (--offline; the check fetches the pinned tag)"
+    skip "ASVS reference drift (--offline; the check fetches the pinned release)"
     return
   fi
 
@@ -224,7 +224,7 @@ PY
   mkdir -p "$ARTIFACT_DIR"
   python3 "$REPO_ROOT/tools/generate-asvs-reference.py" --check >"$drift_log" 2>&1 || drift_status=$?
   case "$drift_status" in
-    0) pass "generated ASVS reference matches the pinned tag" ;;
+    0) pass "generated ASVS reference matches the pinned release" ;;
     1) fail "ASVS reference has drifted — rerun: python3 tools/generate-asvs-reference.py" ;;
     *)
       skip "ASVS reference drift: could not reach the ASVS source"

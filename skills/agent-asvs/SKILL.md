@@ -172,7 +172,7 @@ A violation found in a sample is a FAIL like any other. A sample that finds noth
 ## ASVS 5.0 Requirements Reference
 
 <!-- BEGIN GENERATED ASVS REFERENCE -->
-<!-- Generated from OWASP/ASVS@v5.0.0 by tools/generate-asvs-reference.py. Do not edit by hand. -->
+<!-- Generated from OWASP/ASVS@v5.0.0_release by tools/generate-asvs-reference.py. Do not edit by hand. -->
 
 ASVS v5.0.0: 17 chapters, 80 sections, 345 requirements.
 
@@ -182,7 +182,7 @@ Each chapter is split by level: `V<n>.md` holds its L1–L2 requirements and `V<
 
 `${CLAUDE_SKILL_DIR}` is the directory this prompt was loaded from. Paths are written against it because the working directory during an audit is the project being audited, so a bare `reference/V<n>.md` would not resolve. If the variable reaches you unsubstituted, read `reference/V<n>.md` relative to this prompt's own directory instead.
 
-If the reference files are not present (only `SKILL.md` was installed), fetch the chapter from https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/ instead. If neither is reachable, cite at section level (e.g. V1.2) rather than guessing a requirement number.
+If the reference files are not present (only `SKILL.md` was installed), fetch the chapter from https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/ instead. If neither is reachable, cite at section level (e.g. V1.2) rather than guessing a requirement number.
 
 - **V1: Encoding and Sanitization** (30 reqs) — V1.1 Encoding and Sanitization Architecture (2, L2); V1.2 Injection Prevention (10, L1–L3); V1.3 Sanitization (12, L1–L3); V1.4 Memory, String, and Unmanaged Code (3, L2); V1.5 Safe Deserialization (3, L1–L3) — `${CLAUDE_SKILL_DIR}/reference/V1.md`, L3 in `V1-L3.md`
 - **V2: Validation and Business Logic** (13 reqs) — V2.1 Validation and Business Logic Documentation (3, L1–L2); V2.2 Input Validation (3, L1–L2); V2.3 Business Logic Security (5, L1–L3); V2.4 Anti-automation (2, L2–L3) — `${CLAUDE_SKILL_DIR}/reference/V2.md`, L3 in `V2-L3.md`

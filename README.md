@@ -1,19 +1,19 @@
 # ASVS Auditor
 
-[![ASVS Version](https://img.shields.io/badge/ASVS-5.0-blue)](https://github.com/OWASP/ASVS/tree/v5.0.0)
+[![ASVS Version](https://img.shields.io/badge/ASVS-5.0-blue)](https://github.com/OWASP/ASVS/tree/v5.0.0_release)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-agent_skill-purple)](https://claude.com/claude-code)
 [![ASVS reference drift](https://github.com/TarkinLarson/asvs-auditor/actions/workflows/asvs-reference-drift.yml/badge.svg)](https://github.com/TarkinLarson/asvs-auditor/actions/workflows/asvs-reference-drift.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TarkinLarson/asvs-auditor/badge)](https://scorecard.dev/viewer/?uri=github.com/TarkinLarson/asvs-auditor)
 [![Contributor Covenant 2.1](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
 
-AI-powered security auditor agent for [Claude Code](https://claude.com/claude-code) that tests your application against the [OWASP Application Security Verification Standard (ASVS) 5.0](https://github.com/OWASP/ASVS/tree/v5.0.0).
+AI-powered security auditor agent for [Claude Code](https://claude.com/claude-code) that tests your application against the [OWASP Application Security Verification Standard (ASVS) 5.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release).
 
 ## Disclaimer
 
 > **This tool is AI-powered and provided as-is with no warranty.** It is intended as a development aid, not a certified security assessment. You should be aware that:
 >
-> - **AI can and will make mistakes.** Findings may be incorrect, incomplete, or misattributed. Always verify results against the [ASVS specification](https://github.com/OWASP/ASVS/tree/v5.0.0) and your own expertise.
+> - **AI can and will make mistakes.** Findings may be incorrect, incomplete, or misattributed. Always verify results against the [ASVS specification](https://github.com/OWASP/ASVS/tree/v5.0.0_release) and your own expertise.
 > - **This is not a substitute for professional security testing.** Use it to complement — not replace — manual code reviews, penetration testing, and formal compliance audits.
 > - **No liability is accepted** for any security incidents, data breaches, compliance failures, or other damages arising from reliance on this tool's output. See [LICENSE](LICENSE).
 > - **You are responsible** for validating all findings and remediation guidance before applying changes to your codebase.
@@ -235,7 +235,7 @@ Static AI review is prone to reporting patterns that aren't real risk. The agent
 
 Each skill ships the **full text of all 345 ASVS 5.0 requirements** in `reference/`, with exact requirement IDs and levels. Each chapter's L1 and L2 requirements are in `V<n>.md` and its L3 requirements in `V<n>-L3.md`, so an audit at the default L2 target does not load L3 text it would skip. `SKILL.md` carries only a section index — titles, requirement counts, level ranges — and instructs the agent to read the relevant chapter file before citing anything. Because supporting files load on demand, the full standard costs no context until the agent needs a specific chapter.
 
-**The reference is generated, not hand-written.** `tools/generate-asvs-reference.py` derives it from the pinned [`OWASP/ASVS@v5.0.0`](https://github.com/OWASP/ASVS/tree/v5.0.0/5.0/en) source, and [a CI workflow](.github/workflows/asvs-reference-drift.yml) regenerates and diffs on every change plus weekly, so committed output cannot drift from the spec:
+**The reference is generated, not hand-written.** `tools/generate-asvs-reference.py` derives it from the [`OWASP/ASVS@v5.0.0_release`](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en) source, pinned to that release's commit so the cited text cannot change upstream. [A CI workflow](.github/workflows/asvs-reference-drift.yml) regenerates and diffs on every change, so committed output cannot drift from the spec, and [a quarterly one](.github/workflows/asvs-upstream-release.yml) fails when OWASP publishes a newer release, so adopting it is a deliberate change:
 
 ```bash
 python3 tools/generate-asvs-reference.py          # regenerate
@@ -248,7 +248,7 @@ Requirement text is quoted from OWASP ASVS under CC BY-SA 4.0; see [`skills/agen
 
 ## ASVS 5.0 Coverage
 
-These agents target **ASVS 5.0** (released May 2025). The chapter structure reflects the [5.0 reorganization](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x05-For-Users-Of-4.0.md) from the previous 4.0.3 standard.
+These agents target **ASVS 5.0** (released May 2025). The chapter structure reflects the [5.0 reorganization](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x05-For-Users-Of-4.0.md) from the previous 4.0.3 standard.
 
 | Chapter | Topic | Key L1 Areas |
 |---------|-------|--------------|
@@ -324,7 +324,7 @@ MIT — see [LICENSE](LICENSE) — with one exception: the generated ASVS requir
 
 ## References
 
-- [OWASP ASVS 5.0 Specification](https://github.com/OWASP/ASVS/tree/v5.0.0/5.0/en)
-- [ASVS 4.0 to 5.0 Migration Guide](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x05-For-Users-Of-4.0.md)
+- [OWASP ASVS 5.0 Specification](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en)
+- [ASVS 4.0 to 5.0 Migration Guide](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x05-For-Users-Of-4.0.md)
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
 - [Claude Code](https://claude.com/claude-code)

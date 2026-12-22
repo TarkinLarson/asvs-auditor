@@ -29,7 +29,7 @@ Thanks for your interest in improving the ASVS Auditor agents. This is a prompt 
 ## Standards
 
 ### Requirement references
-- **Never edit `skills/*/reference/` or the generated block in `SKILL.md` by hand.** Both are produced by `tools/generate-asvs-reference.py` from the pinned ASVS tag, and CI fails on drift. To change them, change the generator and regenerate:
+- **Never edit `skills/*/reference/` or the generated block in `SKILL.md` by hand.** Both are produced by `tools/generate-asvs-reference.py` from the pinned ASVS release commit, and CI fails on drift. To change them, change the generator and regenerate:
   ```bash
   python3 tools/generate-asvs-reference.py           # regenerate
   python3 tools/generate-asvs-reference.py --check   # what CI runs

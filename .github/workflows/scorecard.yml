@@ -8,7 +8,7 @@ name: OpenSSF Scorecard
 on:
   branch_protection_rule:
   schedule:
-    # Weekly, a day after the reference-drift job.
+    # Weekly.
     - cron: '30 6 * * 2'
   push:
     branches: [ main ]

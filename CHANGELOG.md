@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/). Since these are prompt-based agents (not compiled software), versioning reflects meaningful changes to agent behavior, accuracy, or coverage.
 
+## [Unreleased]
+
+### Fixed
+
+- **The ASVS reference is pinned to the 5.0.0 release, not a moving branch** ([#58](https://github.com/TarkinLarson/asvs-auditor/issues/58)). The generator fetched `OWASP/ASVS@v5.0.0`, which is a branch upstream, not a tag: it is 23 commits past the release and still changes, so the text the auditor cites could change with no version change. It now reads the commit tagged `v5.0.0_release` (`5cf9b03`), and source links point at that tag. The requirement text is unchanged; the English chapters are identical on both refs.
+- **The drift check authenticates to the GitHub API.** It called the API anonymously, sharing a 60-requests-an-hour limit with every job on the runner's IP, and a scheduled run failed with HTTP 403. It now sends `GITHUB_TOKEN` when set, and a refused call reports the remaining rate limit.
+
+### Changed
+
+- **New ASVS releases are checked quarterly, not weekly.** Against a pinned commit, the weekly drift run could find nothing, so it is gone. A quarterly workflow runs `generate-asvs-reference.py --check-upstream`, which fails when OWASP publishes a newer `vX.Y.Z_release` tag or moves the pinned one. Pull request drift checks are unchanged.
+
 ## [3.3.0] - 2026-11-12
 
 Coverage and counting at scale ([#45](https://github.com/TarkinLarson/asvs-auditor/issues/45)) and the mapping-rule gaps behind it ([#46](https://github.com/TarkinLarson/asvs-auditor/issues/46)), both found in a full L2 audit of a ~5,500-file codebase. This is a minor release: four optional fields were added to the JSON contract and `not_applicable` accepts more than it did ([#42](https://github.com/TarkinLarson/asvs-auditor/issues/42)), and a 3.2.x report still validates against the new schema. The interactive prompt also lost its restated material ([#51](https://github.com/TarkinLarson/asvs-auditor/issues/51)), sub-agents now read their rules from a generated file, and L3 requirement text moved into its own reference files ([#49](https://github.com/TarkinLarson/asvs-auditor/issues/49)).
